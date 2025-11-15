@@ -285,3 +285,10 @@ input[type='number']:focus {
 .button_type_wide {
 	width: 100%;
 }
+
+.modalConfirmButton:focus {
+  outline: none;
+  border-color: #ffcc00;
+  box-shadow: 0 0 5px #ffcc00;
+  background-color: #fff8e1;
+}
