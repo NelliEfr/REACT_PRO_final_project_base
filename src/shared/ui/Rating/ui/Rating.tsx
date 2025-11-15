@@ -1,4 +1,5 @@
 import { ReactComponent as Star } from '../../../assets/icons/star.svg';
+// import Star from '../../../assets/icons/star.svg';
 
 type TRating = {
 	rating?: number;
