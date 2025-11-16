@@ -1,43 +1,56 @@
 const esbuild = require('esbuild');
+const cssModulesPlugin = require('esbuild-css-modules-plugin');
+const svgrPlugin = require('esbuild-plugin-svgr');
+const serve = require('esbuild-serve');
 const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+const fs = require('fs');
+const dotenv = require('dotenv');
 
-const buildOptions = {
-	entryPoints: ['./src/index.tsx'],
-	bundle: true,
-	outdir: 'dist',
-	sourcemap: true,
-	minify: process.env.NODE_ENV === 'production',
-	define: {
-		'process.env.API_URL': JSON.stringify(process.env.API_URL),
-		'process.env.NODE_ENV': JSON.stringify(
-			process.env.NODE_ENV || 'development'
-		),
-	},
-	loader: {
-		'.png': 'file',
-		'.jpg': 'file',
-		'.svg': 'file',
-		'.css': 'css',
-	},
-	platform: 'browser',
-	target: 'es2020',
-};
+const outdir = 'dist';
+const NODE_ENV = process.env.NODE_ENV || 'development';
 
-async function build() {
-	try {
-		if (process.env.NODE_ENV === 'development') {
-			const context = await esbuild.context(buildOptions);
-			await context.watch();
-			console.log('✅ Esbuild watching for changes...');
-		} else {
-			await esbuild.build(buildOptions);
-			console.log('✅ Esbuild production build completed!');
+dotenv.config({
+	path: path.resolve(
+		__dirname,
+		NODE_ENV === 'production' ? '.env.production' : '.env.development'
+	),
+});
+
+// Копируем index.html
+fs.copyFileSync(
+	path.resolve('public/index.html'),
+	path.resolve(outdir, 'index.html')
+);
+
+esbuild
+	.build({
+		entryPoints: ['src/index.tsx'],
+		bundle: true,
+		outdir,
+		sourcemap: true,
+		target: ['es2017'],
+		loader: {
+			'.png': 'file',
+			'.jpg': 'file',
+			'.svg': 'file', // SVG через SVGR будем обрабатывать плагином
+		},
+		plugins: [
+			cssModulesPlugin({
+				inject: true, // вставка CSS в <head>
+				localsConvention: 'camelCaseOnly',
+				pattern: '[name]__[local]',
+			}),
+			svgrPlugin({
+				svgrOptions: { icon: true },
+			}),
+		],
+		define: {
+			'process.env.NODE_ENV': JSON.stringify(NODE_ENV),
+		},
+	})
+	.then(() => {
+		console.log('✅ Build complete');
+		if (NODE_ENV === 'development') {
+			serve({ servedir: outdir, port: 3000 });
 		}
-	} catch (error) {
-		console.error('❌ Build failed:', error);
-		process.exit(1);
-	}
-}
-
-build();
+	});

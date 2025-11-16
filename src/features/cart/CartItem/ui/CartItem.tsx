@@ -54,6 +54,7 @@ export const CartItem = ({ product }: CartItemProps) => {
 						</div>
 						<button className={classNames(s['cart-item__bnt-trash'])}>
 							<TrashIcon onClick={handleDelete} />
+							{/* <TrashIcon width={24} height={24} onClick={handleDelete} /> */}
 						</button>
 					</div>
 				</div>

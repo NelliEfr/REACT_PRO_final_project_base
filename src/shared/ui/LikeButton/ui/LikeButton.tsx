@@ -1,7 +1,6 @@
 import s from './LikeButton.module.css';
 import { ReactComponent as LikeSvg } from './../../../assets/icons/like.svg';
 // import LikeSvg from './../../../assets/icons/like.svg';
-
 import classNames from 'classnames';
 import { useAppSelector } from '../../../store/utils';
 import { userSelectors } from '../../../store/slices/user';
@@ -48,7 +47,9 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 				[s['card__favorite_is-active']]: isLike,
 			})}
 			onClick={toggleLike}>
-			<LikeSvg />
+			<LikeSvg width={24} height={24} />
+
+			{/* <img src={Like} alt='like' /> */}
 		</button>
 	);
 };
