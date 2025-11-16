@@ -4,18 +4,23 @@ import { Price } from './Price/ui/Price';
 import { Link } from 'react-router-dom';
 import { LikeButton } from '../../LikeButton';
 import { useAppSelector } from '../../../store/utils';
-import { cartSelectors } from '../../../store/slices/cart';
 import { useAddToCart } from '../../../hooks/useAddToCart';
 import { CartCounter } from '../../CartCounter';
+import { useCallback } from 'react';
+import { getIsInCart } from '../../../store/slices/selectors';
 
 type CardProps = {
 	product: Product;
 };
 export const Card = ({ product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-	const isProductInCart = cartProducts.some((p) => p.id === id);
 	const { addProductToCart } = useAddToCart();
+
+	const isProductInCart = useAppSelector((state) => getIsInCart(id)(state));
+
+	const handleAdd = useCallback(() => {
+		addProductToCart({ ...product, count: 1 });
+	}, [addProductToCart, product]);
 
 	return (
 		<article className={s['card']}>
@@ -55,7 +60,7 @@ export const Card = ({ product }: CardProps) => {
 				<CartCounter productId={id} />
 			) : (
 				<button
-					onClick={() => addProductToCart({ ...product, count: 1 })}
+					onClick={() => handleAdd()}
 					disabled={isProductInCart}
 					className={classNames(
 						s['card__cart'],
