@@ -6,6 +6,7 @@ export const Logo = () => {
 	return (
 		<Link to='/'>
 			<img className={s['logo__pic']} src={LogoIcon} alt='Логотип компании' />
+			{/* <LogoIcon className={s['logo__pic']} width={120} height={40} /> */}
 		</Link>
 	);
 };
