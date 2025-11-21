@@ -5,17 +5,23 @@ import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
 import { cartActions } from '../../../../../shared/store/slices/cart';
 import { CartCounter } from '../../../../../entities/CartCounter';
+import { Button } from '../../../../../shared/ui/Button';
 
-type CartItemProps = {
-	product: CartProduct;
-};
-export const CartItem = ({ product }: CartItemProps) => {
+type CartItemProps = CartProduct;
+
+export const CartItem = ({
+	id,
+	name,
+	images,
+	price,
+	discount,
+}: CartItemProps) => {
 	const dispatch = useDispatch();
-	const { id, name, images, price, discount } = product;
 
 	const handleDelete = () => {
 		dispatch(cartActions.deleteCartProduct(id));
 	};
+
 	return (
 		<div className={classNames(s['cart-item'])}>
 			<div className={classNames(s['cart-item__desc'])}>
@@ -48,9 +54,11 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
-							<TrashIcon onClick={handleDelete} />
-						</button>
+						<div>
+							<Button variant={'light'} size={'small'} onClick={handleDelete}>
+								<TrashIcon />
+							</Button>
+						</div>
 					</div>
 				</div>
 			</div>
