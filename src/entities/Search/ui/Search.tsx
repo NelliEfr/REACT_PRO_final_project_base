@@ -1,5 +1,5 @@
 import s from './Search.module.css';
-import { useProductsSearchForm } from '../hooks/usePostsSearchForm';
+import { useProductsSearchForm } from '../model/usePostsSearchForm';
 
 export const Search = () => {
 	const { searchValue, setSearchValue } = useProductsSearchForm();

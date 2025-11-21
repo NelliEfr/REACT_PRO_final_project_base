@@ -15,7 +15,7 @@ module.exports = {
 		'plugin:prettier/recommended',
 		'prettier',
 		'plugin:react/recommended',
-		'plugin:react-hooks/recommended',
+		'plugin:react-model/recommended',
 		'plugin:import/errors',
 		'plugin:import/warnings',
 		'plugin:import/typescript',

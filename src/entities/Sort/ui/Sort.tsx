@@ -1,5 +1,5 @@
 import { ChangeEvent } from 'react';
-import { useSort } from '../hooks/useSort';
+import { useSort } from '../model/useSort';
 
 export const Sort = () => {
 	const { sort, setSort, sortParams } = useSort();

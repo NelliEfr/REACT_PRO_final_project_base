@@ -38,8 +38,8 @@ export const SignInForm: FC = () => {
 		// с помощью generic подсказываем react-hook-form, какие поля содержит наша форма
 	} = useForm<SignInFormValues>({
 		defaultValues: {
-			email: '',
-			password: '',
+			email: 'admin@gmail.com',
+			password: 'administrator',
 		},
 		// react-hook-form умеет работать со многими библиотеками
 		// валидации, мы используем yup

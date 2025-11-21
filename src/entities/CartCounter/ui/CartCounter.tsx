@@ -1,4 +1,4 @@
-import { useCount } from '../hooks/useCount';
+import { useCount } from '../model/useCount';
 import s from './CartCounter.module.css';
 import classNames from 'classnames';
 
