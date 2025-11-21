@@ -1,12 +1,12 @@
 import classNames from 'classnames';
 import s from './Card.module.css';
-import { Price } from './Price/ui/Price';
+import { Price } from './Price/Price';
 import { Link } from 'react-router-dom';
-import { LikeButton } from '../../LikeButton';
 import { useAppSelector } from '../../../shared/store/utils';
 import { cartSelectors } from '../../../shared/store/slices/cart';
 import { useAddToCart } from '../../../shared/hooks/useAddToCart';
-import { CartCounter } from '../../CartCounter';
+import { LikeButton } from '../../../entities/LikeButton';
+import { CartCounter } from '../../../entities/CartCounter';
 
 type CardProps = {
 	product: Product;

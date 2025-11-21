@@ -1,7 +1,9 @@
-import s from './ProductCartCounter.module.css';
 import classNames from 'classnames';
 import { useCount } from '../model/useCount';
 import { useAddToCart } from '../../../shared/hooks/useAddToCart';
+
+import s from './ProductCartCounter.module.css';
+
 
 type ProductCartCounterProps = {
 	product: Product;
