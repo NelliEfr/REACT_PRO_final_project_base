@@ -5,7 +5,8 @@ import s from './Button.module.css';
 export type ButtonVariant = 'primary' | 'light' | 'secondary' | 'border';
 export type ButtonSize = 'small' | 'medium' | 'large';
 
-export interface ButtonProps {
+export interface ButtonProps
+	extends Pick<React.HTMLProps<HTMLButtonElement>, 'ref'> {
 	children: React.ReactNode;
 	variant?: ButtonVariant;
 	size?: ButtonSize;
@@ -31,6 +32,7 @@ export const Button: React.FC<ButtonProps> = ({
 	onClick,
 	className,
 	icon,
+	ref,
 }) => {
 	const buttonClass = classNames(
 		s.button,
@@ -46,6 +48,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 	return (
 		<button
+			ref={ref}
 			type={type}
 			className={buttonClass}
 			onClick={onClick}

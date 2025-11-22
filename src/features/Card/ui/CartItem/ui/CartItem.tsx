@@ -6,7 +6,8 @@ import { useDispatch } from 'react-redux';
 import { cartActions } from '../../../../../shared/store/slices/cart';
 import { CartCounter } from '../../../../../entities/CartCounter';
 import { Button } from '../../../../../shared/ui/Button';
-import { memo } from 'react';
+import { memo, useState } from 'react';
+import { Modal } from '../../../../../shared/ui/Modal';
 
 type CartItemProps = CartProduct;
 
@@ -18,6 +19,7 @@ const CartItemInternal = ({
 	discount,
 }: CartItemProps) => {
 	const dispatch = useDispatch();
+	const [isOpen, setOpen] = useState(false);
 
 	const handleDelete = () => {
 		dispatch(cartActions.deleteCartProduct(id));
@@ -56,13 +58,23 @@ const CartItemInternal = ({
 							</div>
 						</div>
 						<div>
-							<Button variant={'light'} size={'small'} onClick={handleDelete}>
+							<Button
+								variant={'light'}
+								size={'small'}
+								onClick={() => setOpen(true)}>
 								<TrashIcon />
 							</Button>
 						</div>
 					</div>
 				</div>
 			</div>
+			<Modal
+				isOpen={isOpen}
+				title={'Удалить из кз корзины?'}
+				onClose={() => setOpen(false)}>
+				<Button onClick={() => setOpen(false)}>Нет</Button>
+				<Button onClick={handleDelete}>Да</Button>
+			</Modal>
 		</div>
 	);
 };
