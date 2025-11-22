@@ -9,6 +9,7 @@ import {
 	IErrorResponse,
 } from '../../../shared/store/api/productsApi';
 import { toast } from 'react-toastify';
+import { Button } from '../../../shared/ui/Button';
 
 type TLikeButtonProps = {
 	product: Product;
@@ -41,12 +42,13 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 	};
 
 	return (
-		<button
+		<Button
+			variant={'light'}
 			className={classNames(s['card__favorite'], {
 				[s['card__favorite_is-active']]: isLike,
 			})}
 			onClick={toggleLike}>
 			<LikeSvg />
-		</button>
+		</Button>
 	);
 };

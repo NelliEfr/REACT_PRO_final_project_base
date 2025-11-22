@@ -1,9 +1,9 @@
 .header-title {
+	margin-top: 0;
+	margin-bottom: 20px;
+	font-weight: 800;
 	font-size: 32px;
 	line-height: 1.5;
-	font-weight: 800;
-	margin-bottom: 20px;
-	margin-top: 0;
 }
 
 .product {
@@ -250,6 +250,7 @@
 .button-count {
 	display: inline-flex;
 	align-items: center;
+	gap: 16px;
 	height: 48px;
 	background-color: #ffffff;
 	border: 1px solid #cfd8dc;

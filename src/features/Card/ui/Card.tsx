@@ -7,13 +7,13 @@ import { cartSelectors } from '../../../shared/store/slices/cart';
 import { useAddToCart } from '../../../shared/hooks/useAddToCart';
 import { LikeButton } from '../../../entities/LikeButton';
 import { CartCounter } from '../../../entities/CartCounter';
+import { Button } from '../../../shared/ui/Button';
 
-type CardProps = {
-	product: Product;
-};
+type CardProps = Product;
 
-export const Card = ({ product }: CardProps) => {
+export const Card = ({ ...product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
+
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
 	const isProductInCart = cartProducts.some((p) => p.id === id);
 	const { addProductToCart } = useAddToCart();
@@ -55,16 +55,11 @@ export const Card = ({ product }: CardProps) => {
 			{isProductInCart ? (
 				<CartCounter productId={id} />
 			) : (
-				<button
-					onClick={() => addProductToCart({ ...product, count: 1 })}
+				<Button
 					disabled={isProductInCart}
-					className={classNames(
-						s['card__cart'],
-						s['card__btn'],
-						s['card__btn_type_primary']
-					)}>
+					onClick={() => addProductToCart({ ...product, count: 1 })}>
 					В корзину
-				</button>
+				</Button>
 			)}
 		</article>
 	);

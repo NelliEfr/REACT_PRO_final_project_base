@@ -9,7 +9,7 @@ import { LikeButton } from '../../../entities/LikeButton';
 import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
 import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
 import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../entities/ProductCartCounter/ui/ProductCartCounter';
+import { ProductCartCounter } from '../../../entities/ProductCartCounter';
 import { useAppSelector } from '../../../shared/store/utils';
 import { cartSelectors } from '../../../shared/store/slices/cart';
 import { CartCounter } from '../../../entities/CartCounter';

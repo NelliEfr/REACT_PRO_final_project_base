@@ -1,38 +1,31 @@
 import classNames from 'classnames';
-import { useCount } from '../model/useCount';
 import { useAddToCart } from '../../../shared/hooks/useAddToCart';
-
+import { Counter, useCount } from '../../../shared/ui/Counter';
 import s from './ProductCartCounter.module.css';
-
+import { Button } from '../../../shared/ui/Button';
 
 type ProductCartCounterProps = {
 	product: Product;
 };
 export const ProductCartCounter = ({ product }: ProductCartCounterProps) => {
-	const { count, handleCount, handleCountMinus, handleCountPlus } = useCount();
+	const { count, handleCountPlus, handleCountMinus, handleCount } = useCount();
 	const { addProductToCart } = useAddToCart();
 
 	return (
-		<div className={classNames('product__btn-wrap')}>
-			<div className={s['button-count']}>
-				<button className={s['button-count__minus']} onClick={handleCountMinus}>
-					-
-				</button>
-				<input
-					type='number'
-					className={s['button-count__num']}
-					value={count}
-					onChange={handleCount}
-				/>
-				<button className={s['button-count__plus']} onClick={handleCountPlus}>
-					+
-				</button>
-			</div>
-			<button
+		<div className={classNames(s.productBtnWrap)}>
+			<Counter
+				value={count}
+				onChange={handleCount}
+				onDecrement={handleCountPlus}
+				onIncrement={handleCountMinus}
+				size='medium'
+				variant='bordered'
+			/>
+			<Button
 				onClick={() => addProductToCart({ ...product, count })}
-				className={classNames(s['button'], s['button_type_primary'])}>
+				variant='primary'>
 				В корзину
-			</button>
+			</Button>
 		</div>
 	);
 };

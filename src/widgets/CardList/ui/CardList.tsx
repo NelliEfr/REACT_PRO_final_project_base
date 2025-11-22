@@ -5,6 +5,7 @@ type CardListProps = {
 	title: string;
 	products: Product[];
 };
+
 export const CardList = ({ title, products }: CardListProps) => {
 	if (!products.length) {
 		return <h1 className='header-title'>Товар не найден</h1>;
@@ -17,7 +18,7 @@ export const CardList = ({ title, products }: CardListProps) => {
 			</div>
 			<div className={s['card-list__items']}>
 				{products.map((product) => (
-					<Card key={product.id} product={product} />
+					<Card key={product.id} {...product} />
 				))}
 			</div>
 		</div>

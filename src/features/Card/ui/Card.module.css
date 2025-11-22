@@ -2,12 +2,12 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;
 	align-items: flex-start;
 	width: 236px;
-	padding: 10px;
+	padding: 12px;
+	margin: 12px;
 	border-radius: 10px;
-
-	/* height: 359px; */
 }
 
 .card:hover {
@@ -94,36 +94,14 @@
 	right: 0;
 }
 
-.card__cart {
-	margin-top: auto;
-}
 
 .card__link {
 	color: currentcolor;
 	text-decoration: none;
 }
 
-.card__btn {
-	display: inline-block;
-	padding: 10px 18px;
-	color: currentcolor;
-	font-weight: 700;
-	font-size: 16px;
-	line-height: 20px;
-	text-decoration: none;
-	border-radius: 55px;
-	transition: background-color 0.3s;
-	border: none;
-}
 
-.card__btn_type_primary {
-	background-color: #ffe44d;
-}
 
-.card__btn_type_primary:hover {
-	color: #f44336;
-	background-color: #ffaa0d;
-}
 
 .tag {
 	padding: 2px 8px;

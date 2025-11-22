@@ -1,4 +1,4 @@
-import s from '../../CartPage.module.css';
+import s from '../../../../../pages/CartPage/ui/CartPage.module.css';
 import classNames from 'classnames';
 import { useAppSelector } from '../../../../../shared/store/utils';
 import { cartSelectors } from '../../../../../shared/store/slices/cart';

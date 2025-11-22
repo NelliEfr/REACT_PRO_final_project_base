@@ -39,7 +39,7 @@
 }
 
 .light {
-    background-color: #ffffff;
+    background-color: transparent;
 }
 
 .light:hover {
