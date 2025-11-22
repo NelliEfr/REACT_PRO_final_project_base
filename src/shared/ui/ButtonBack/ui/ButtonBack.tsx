@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ReactComponent as BackSvg } from './../../../assets/icons/back.svg';
+// import { ReactComponent as BackSvg } from './../../../assets/icons/back.svg';
 import { Button } from '../../Button';
 
 export const ButtonBack = () => {
@@ -7,7 +7,8 @@ export const ButtonBack = () => {
 	return (
 		<div style={{ margin: 12 }}>
 			<Button onClick={() => navigate(-1)}>
-				<BackSvg />
+				{/*<BackSvg />*/}
+				Back
 			</Button>
 		</div>
 	);

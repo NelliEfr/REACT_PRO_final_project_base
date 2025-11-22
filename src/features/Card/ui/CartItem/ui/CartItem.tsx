@@ -1,4 +1,4 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
+// import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
 import { Link } from 'react-router-dom';
 import s from '../../../../../pages/CartPage/ui/CartPage.module.css';
 import classNames from 'classnames';
@@ -62,7 +62,8 @@ const CartItemInternal = ({
 								variant={'light'}
 								size={'small'}
 								onClick={() => setOpen(true)}>
-								<TrashIcon />
+								{/*<TrashIcon />*/}
+								trash
 							</Button>
 						</div>
 					</div>
