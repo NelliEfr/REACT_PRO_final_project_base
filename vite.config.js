@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 
-export default defineConfig(({ mode, command }) => {
+export default defineConfig(() => {
 	const isProduction = command === 'build';
 
 	return {
