@@ -1,34 +1,67 @@
-import { useState, ChangeEvent } from 'react';
+import { useActionState, useEffect } from 'react';
 import classNames from 'classnames';
 import s from './ReviewForm.module.css';
 import { Rating } from '../../../../shared/ui/Rating';
 import { Button } from '../../../../shared/ui/Button';
 
+async function submitReview(prevState: any, formData: FormData) {
+	await new Promise((resolve) => setTimeout(resolve, 1000));
+
+	const reviewText = formData.get('text') as string;
+	const rating = parseInt(formData.get('rating') as string);
+
+	//  API запрос
+	console.log('Отправка отзыва:', { reviewText, rating });
+
+	return {
+		success: true,
+		message: 'Отзыв успешно отправлен!',
+	};
+}
+
 export const ReviewForm = () => {
-	const [reviewText, setReviewText] = useState('');
-	const [rating, setRating] = useState(0);
+	const [state, formAction, isPending] = useActionState(submitReview, null);
 
-	const handleChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-		setReviewText(e.target.value);
-	};
-
-	const handleClick = () => {
-		console.log('Отправка: ', { reviewText, rating });
-	};
+	useEffect(() => {
+		if (state?.success) {
+			console.log('Форма автоматически сброшена');
+		}
+	}, [state]);
 
 	return (
-		<form className={s['form']}>
-			<Rating isEdit rating={rating} onChange={setRating} />
+		<form action={formAction} className={s['form']}>
+			<input
+				type='hidden'
+				name='rating'
+				value={state?.success ? 0 : undefined}
+			/>
+
+			<Rating
+				isEdit
+				rating={state?.success ? 0 : undefined}
+				onChange={(newRating) => {
+					const ratingInput = document.querySelector(
+						'input[name="rating"]'
+					) as HTMLInputElement;
+					if (ratingInput) {
+						ratingInput.value = newRating.toString();
+					}
+				}}
+			/>
+
 			<textarea
 				className={classNames(s['input'], s['textarea'])}
 				name='text'
 				id='text'
 				placeholder='Напишите текст отзыва'
-				value={reviewText}
-				onChange={handleChange}></textarea>
-			<Button type='submit' onClick={handleClick}>
-				Отправить отзыв
+				defaultValue=''
+			/>
+
+			<Button type='submit' disabled={isPending}>
+				{isPending ? 'Отправка...' : 'Отправить отзыв'}
 			</Button>
+
+			{state?.message && <div>{state.message}</div>}
 		</form>
 	);
 };
