@@ -125,7 +125,7 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
-			<ReviewList product={product} />
+			<ReviewList productId={productId} />
 		</>
 	);
 });

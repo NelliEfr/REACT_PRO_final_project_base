@@ -6,10 +6,11 @@ import { useDispatch } from 'react-redux';
 import { cartActions } from '../../../../../shared/store/slices/cart';
 import { CartCounter } from '../../../../../entities/CartCounter';
 import { Button } from '../../../../../shared/ui/Button';
+import { memo } from 'react';
 
 type CartItemProps = CartProduct;
 
-export const CartItem = ({
+const CartItemInternal = ({
 	id,
 	name,
 	images,
@@ -65,3 +66,5 @@ export const CartItem = ({
 		</div>
 	);
 };
+
+export const CartItem = memo(CartItemInternal);
