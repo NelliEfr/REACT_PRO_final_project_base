@@ -10,6 +10,7 @@ import {
 } from '../../../shared/store/api/productsApi';
 import { toast } from 'react-toastify';
 import { Button } from '../../../shared/ui/Button';
+import { useOptimistic } from 'react';
 
 type TLikeButtonProps = {
 	product: Product;
@@ -21,23 +22,44 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 	const [setLike] = useSetLikeProductMutation();
 	const [deleteLike] = useDeleteLikeProductMutation();
 
-	const isLike = product?.likes.some((l) => l.userId === user?.id);
+	const initialIsLike =
+		product?.likes.some((l) => l.userId === user?.id) ?? false;
+
+	const [optimisticState, setOptimisticState] = useOptimistic(
+		{ isLike: initialIsLike, error: null },
+		(state, newIsLike: boolean) => ({
+			...state,
+			isLike: newIsLike,
+			error: null,
+		})
+	);
 
 	const toggleLike = async () => {
 		if (!accessToken) {
 			toast.warning('Вы не авторизованы');
 			return;
 		}
-		let response;
-		if (isLike) {
-			response = await deleteLike({ id: `${product.id}` });
-		} else {
-			response = await setLike({ id: `${product.id}` });
-		}
 
-		if (response.error) {
-			const error = response.error as IErrorResponse;
-			toast.error(error.data.message);
+		const newIsLike = !optimisticState.isLike;
+
+		try {
+			setOptimisticState(newIsLike);
+
+			let response;
+			if (optimisticState.isLike) {
+				response = await deleteLike({ id: `${product.id}` });
+			} else {
+				response = await setLike({ id: `${product.id}` });
+			}
+
+			if (response.error) {
+				const error = response.error as IErrorResponse;
+				toast.error(error.data.message);
+				setOptimisticState(optimisticState.isLike);
+			}
+		} catch (error) {
+			toast.error('Произошла ошибка');
+			setOptimisticState(optimisticState.isLike);
 		}
 	};
 
@@ -45,11 +67,12 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 		<Button
 			variant={'light'}
 			className={classNames(s['card__favorite'], {
-				[s['card__favorite_is-active']]: isLike,
+				[s['card__favorite_is-active']]: optimisticState.isLike,
 			})}
-			onClick={toggleLike}>
+			onClick={toggleLike}
+			disabled={!accessToken}>
 			{/*<LikeSvg />*/}
-			Like
+			{optimisticState.isLike ? 'Liked' : 'Like'}
 		</Button>
 	);
 };

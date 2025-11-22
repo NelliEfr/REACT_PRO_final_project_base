@@ -57,6 +57,8 @@
 		"webpack-dev-server": "^4.15.0"
 	},
 	"scripts": {
+		"dev": "vite",
+		"build:vite": "vite build",
 		"build": "cross-env NODE_ENV=production webpack --config webpack/webpack.config.js --env env=prod",
 		"start": "webpack serve --config webpack/webpack.config.js --env env=dev",
 		"stylelint": "stylelint \"src/**/*.css\"",
