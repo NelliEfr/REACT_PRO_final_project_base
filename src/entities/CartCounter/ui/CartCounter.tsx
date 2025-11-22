@@ -1,6 +1,7 @@
 import { useCount } from '../model/useCount';
 import s from './CartCounter.module.css';
 import classNames from 'classnames';
+import { Button } from '../../../shared/ui/Button';
 
 type TCartCounter = {
 	productId: string;
@@ -12,23 +13,21 @@ export const CartCounter = ({ productId }: TCartCounter) => {
 	return (
 		<>
 			<div className={classNames(s['button-count'])}>
-				<button
-					onClick={handleDecrement}
-					className={classNames(s['button-count__minus'])}>
+				<Button variant={'light'} onClick={handleDecrement}>
 					-
-				</button>
+				</Button>
 				<input
 					onChange={handleSetCount}
 					type='number'
 					className={classNames(s['button-count__num'])}
 					value={count}
 				/>
-				<button
+				<Button
+					variant={'light'}
 					onClick={handleIncrement}
-					className={classNames(s['button-count__plus'])}
 					disabled={count >= stock}>
 					+
-				</button>
+				</Button>
 			</div>
 		</>
 	);
