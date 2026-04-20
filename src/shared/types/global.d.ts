@@ -1,17 +1,14 @@
 export {};
-
 declare global {
 	type ProductsData = {
 		products: Product[];
 		length: number;
 	};
-
 	type Category = {
 		id: number;
 		name: string;
 		slug: string;
 	};
-
 	type Review = BaseDates & {
 		id: string;
 		user: User;
@@ -19,16 +16,13 @@ declare global {
 		rating: number;
 		product: ReviewProduct;
 	};
-
 	type Role = 'USER';
-
 	type FavoritePost = {
 		id: string;
 		userId: string;
 		postId: string;
 		post: Post;
 	};
-
 	type Post = BaseDates & {
 		id: string;
 		userId: string;
@@ -41,21 +35,17 @@ declare global {
 		isPublished: boolean;
 		favoritesCount: number;
 	};
-
 	type BaseLike = {
 		id: string;
 		userId: string;
 		productId: string;
 	};
-
 	type Like = BaseLike & {
 		user: LikeUser;
 	};
-
 	type ReviewUserLike = BaseLike & {
 		product: ReviewProduct;
 	};
-
 	type BaseUser = {
 		id: string;
 		roles: Role[];
@@ -65,12 +55,10 @@ declare global {
 		avatarPath: string;
 		about: string;
 	};
-
 	type User = BaseUser & {
 		likes: ReviewUserLike[];
 		favoritesPost: FavoritePost[];
 	};
-
 	type LikeUser = BaseDates &
 		BaseUser & {
 			provider: null;
@@ -78,7 +66,6 @@ declare global {
 			isBlocked: boolean;
 			password: string;
 		};
-
 	type BaseProduct = BaseDates & {
 		id: string;
 		name: string;
@@ -91,31 +78,25 @@ declare global {
 		stock: number;
 		tags: string[];
 	};
-
 	type Product = BaseProduct & {
 		reviews: Review[];
 		category: Category;
 		user: User;
 		likes: Like[];
 	};
-
 	type ReviewProduct = BaseProduct & {
 		categoryId: number;
 		userId: string;
 		wight: string;
 	};
-
 	type CartProduct = Product & {
 		count: number;
 	};
-
 	type BaseDates = {
 		createdAt: string;
 		updatedAt?: string;
 	};
-
 	type Sort = 'high-price' | 'low-price' | 'newest' | 'oldest';
-
 	type Token = {
 		accessToken: string;
 	};

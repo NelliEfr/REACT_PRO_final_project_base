@@ -1,19 +1,18 @@
 import { RefObject, useCallback, useLayoutEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../store/utils';
-import { useProducts } from '../../../store/hooks/useProducts';
+import { useAppDispatch, useAppSelector } from '../../../shared/store/utils';
+import { useProducts } from '../../../shared/store/hooks/useProducts';
 import {
 	productsActions,
 	productsSelectors,
-} from '../../../store/slices/products';
+} from '../../../shared/store/slices/products';
 
 interface UseLoadMoreParams {
-	ref: RefObject<HTMLDivElement>;
+	ref: RefObject<HTMLDivElement | null>;
 }
-export const useLoadMore = ({ ref }: UseLoadMoreParams) => {
+
+export const useLoadMoreProducts = ({ ref }: UseLoadMoreParams) => {
 	const dispatch = useAppDispatch();
-
 	const { products, isFetching, productsCount } = useProducts();
-
 	const page = useAppSelector(productsSelectors.getPage);
 
 	const isEndOfList = products.length >= productsCount;
@@ -34,6 +33,7 @@ export const useLoadMore = ({ ref }: UseLoadMoreParams) => {
 					fetchMoreProducts();
 				}
 			};
+
 			observer = new IntersectionObserver(callback, options);
 			ref.current && observer.observe(ref.current);
 		}

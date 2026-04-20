@@ -1,9 +1,8 @@
-import { useAppDispatch, useAppSelector } from '../../../store/utils';
+import { useAppDispatch, useAppSelector } from '../../../shared/store/utils';
 import {
 	productsActions,
 	productsSelectors,
-} from '../../../store/slices/products';
-
+} from '../../../shared/store/slices/products';
 interface SortParams {
 	title: string;
 	value: Sort;
@@ -11,13 +10,10 @@ interface SortParams {
 }
 export const useSort = () => {
 	const dispatch = useAppDispatch();
-
 	const sort = useAppSelector(productsSelectors.getSort);
-
 	const setSort = (newSort: Sort) => {
 		dispatch(productsActions.setSort(newSort));
 	};
-
 	const sortParams: SortParams[] = [
 		{
 			title: 'Дешевые',

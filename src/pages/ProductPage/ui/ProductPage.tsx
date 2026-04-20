@@ -5,32 +5,25 @@ import truckSVG from '../../../shared/assets/icons/truck.svg';
 import qualitySVG from '../../../shared/assets/icons/quality.svg';
 import { Rating } from '../../../shared/ui/Rating';
 import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
+import { ToggleLike } from '../../../features/ToggleLike/ui/ToggleLike';
 import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
 import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
 import { useGetProductQuery } from '../../../shared/store/api/productsApi';
 import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
 import { useAppSelector } from '../../../shared/store/utils';
 import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
-
+import { CartCounterFeature } from '../../../features/CartControls/ui/CartCounterFeature';
 export const ProductPage = WithProtection(() => {
 	const location = useLocation();
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
-
 	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-
 	const { data: product } = useGetProductQuery({ id: productId });
-
 	if (!product) {
 		return <></>;
 	}
-
 	const { id, name, images, description, price, discount } = product;
-
 	const isProductInCart = !!cartProducts.find((p) => p.id === id);
-
 	return (
 		<>
 			<ButtonBack />
@@ -52,14 +45,12 @@ export const ProductPage = WithProtection(() => {
 							{`${price - discount} ₽`}
 						</span>
 					</div>
-
 					{isProductInCart ? (
-						<CartCounter productId={id} />
+						<CartCounterFeature productId={id} />
 					) : (
 						<ProductCartCounter product={product} />
 					)}
-
-					<LikeButton product={product} />
+					<ToggleLike product={product} />
 					<div className={classNames(s['product__delivery'])}>
 						<img src={truckSVG} alt='truck' />
 						<div className={classNames(s['product__right'])}>

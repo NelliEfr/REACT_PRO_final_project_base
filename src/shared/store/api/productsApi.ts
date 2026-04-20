@@ -1,16 +1,13 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { customBaseQuery } from './config';
-
 export interface IErrorResponse {
 	data: { statusCode: number; message: string; error: string };
 	status: number;
 }
-
 interface ProductsResponse {
 	products: Product[];
 	length: number;
 }
-
 interface SetLikeResponse {
 	like: {
 		id: string;
@@ -33,7 +30,6 @@ interface ProductRequest {
 	sort: Sort;
 	searchText: string;
 }
-
 export const productsApi = createApi({
 	reducerPath: 'productsApi',
 	baseQuery: customBaseQuery,
@@ -58,7 +54,6 @@ export const productsApi = createApi({
 				{ type: 'Products', id: productFromBE?.id },
 			],
 		}),
-
 		createProduct: builder.mutation<Product, Product>({
 			query: (product) => ({
 				url: '/products',
@@ -67,7 +62,6 @@ export const productsApi = createApi({
 			}),
 			invalidatesTags: [{ type: 'Products', id: 'list' }],
 		}),
-
 		deleteProduct: builder.mutation<Product, Pick<Product, 'id'>>({
 			query: ({ id }) => ({
 				url: `/products/${id}`,
@@ -103,7 +97,6 @@ export const productsApi = createApi({
 		}),
 	}),
 });
-
 export const {
 	useGetProductQuery,
 	useGetProductsQuery,

@@ -1,15 +1,64 @@
+import { Suspense, lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
-
-import { HomePage } from '../../../../pages/HomePage';
-import { ProductPage } from '../../../../pages/ProductPage';
-import { NotFoundPage } from '../../../../pages/NotFoundPage';
-import { ProfilePage } from '../../../../pages/ProfilePage';
-import { FavoritesPage } from '../../../../pages/FavoritesPage';
 import { App } from '../../../../app';
-import { SignUpPage } from '../../../../pages/SignUpPage';
-import { SignInPage } from '../../../../pages/SignInPage';
-import { CartPage } from '../../../../pages/CartPage';
-
+import { Spinner } from '../../../ui/Spinner';
+const HomePage = lazy(() =>
+	import('../../../../pages/HomePage').then((module) => ({
+		default: module.HomePage,
+	}))
+);
+const ProductPage = lazy(() =>
+	import(
+		/* webpackChunkName: "product-page", webpackPrefetch: true */ '../../../../pages/ProductPage'
+	).then((module) => ({
+		default: module.ProductPage,
+	}))
+);
+const NotFoundPage = lazy(() =>
+	import(
+		/* webpackChunkName: "notfound-page", webpackPrefetch: true */ '../../../../pages/NotFoundPage'
+	).then((module) => ({
+		default: module.NotFoundPage,
+	}))
+);
+const ProfilePage = lazy(() =>
+	import(
+		/* webpackChunkName: "profile-page", webpackPrefetch: true */ '../../../../pages/ProfilePage'
+	).then((module) => ({
+		default: module.ProfilePage,
+	}))
+);
+const FavoritesPage = lazy(() =>
+	import(
+		/* webpackChunkName: "favorites-page", webpackPrefetch: true */ '../../../../pages/FavoritesPage'
+	).then((module) => ({
+		default: module.FavoritesPage,
+	}))
+);
+const SignUpPage = lazy(() =>
+	import(
+		/* webpackChunkName: "signup-page", webpackPrefetch: true */ '../../../../pages/SignUpPage'
+	).then((module) => ({
+		default: module.SignUpPage,
+	}))
+);
+const SignInPage = lazy(() =>
+	import(
+		/* webpackChunkName: "signin-page", webpackPrefetch: true */ '../../../../pages/SignInPage'
+	).then((module) => ({
+		default: module.SignInPage,
+	}))
+);
+const CartPage = lazy(() =>
+	import(
+		/* webpackChunkName: "cart-page", webpackPrefetch: true */ '../../../../pages/CartPage'
+	).then((module) => ({
+		default: module.CartPage,
+	}))
+);
+const withFallback = (page: React.ReactNode) => (
+	<Suspense fallback={<Spinner />}>{page}</Suspense>
+);
 export enum AppRoutes {
 	HOME = 'home',
 	FAVORITES = 'favorites',
@@ -20,7 +69,6 @@ export enum AppRoutes {
 	SIGNIN = 'signin',
 	NOT_FOUND = 'not_found',
 }
-
 export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
 	[AppRoutes.HOME]: '/',
 	[AppRoutes.FAVORITES]: '/favorites',
@@ -31,7 +79,6 @@ export const RoutePath: Record<AppRoutes, `/${string}` | '*'> = {
 	[AppRoutes.SIGNIN]: '/signin',
 	[AppRoutes.NOT_FOUND]: '*',
 };
-
 export const router = createBrowserRouter([
 	{
 		path: RoutePath.home,
@@ -39,37 +86,35 @@ export const router = createBrowserRouter([
 		children: [
 			{
 				index: true,
-				element: <HomePage />,
+				element: withFallback(<HomePage />),
 			},
 			{
 				path: RoutePath.favorites,
-				element: <FavoritesPage />,
+				element: withFallback(<FavoritesPage />),
 			},
 			{
 				path: RoutePath.products,
-				element: <ProductPage />,
+				element: withFallback(<ProductPage />),
 			},
 			{
 				path: RoutePath.profile,
-				element: <ProfilePage />,
+				element: withFallback(<ProfilePage />),
 			},
 			{
 				path: RoutePath.cart,
-				element: <CartPage />,
+				element: withFallback(<CartPage />),
 			},
 			{
 				path: RoutePath.signup,
-				element: <SignUpPage />,
+				element: withFallback(<SignUpPage />),
 			},
 			{
 				path: RoutePath.signin,
-				element: <SignInPage />,
+				element: withFallback(<SignInPage />),
 			},
-
-			// last route
 			{
 				path: RoutePath.not_found,
-				element: <NotFoundPage />,
+				element: withFallback(<NotFoundPage />),
 			},
 		],
 	},

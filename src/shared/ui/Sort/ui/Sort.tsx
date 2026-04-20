@@ -1,14 +1,20 @@
 import { ChangeEvent } from 'react';
-import { useSort } from '../hooks/useSort';
 
-export const Sort = () => {
-	const { sort, setSort, sortParams } = useSort();
-	const handleSortSelect = (e: ChangeEvent<HTMLSelectElement>) => {
-		const newSort = e.target.value as Sort;
-		setSort(newSort);
-	};
+type SortParams = {
+	title: string;
+	value: string;
+	href: string;
+};
+
+type Props = {
+	sort: string;
+	sortParams: SortParams[];
+	onSortChange: (e: ChangeEvent<HTMLSelectElement>) => void;
+};
+
+export const Sort = ({ sort, sortParams, onSortChange }: Props) => {
 	return (
-		<select value={sort} onChange={handleSortSelect}>
+		<select value={sort} onChange={onSortChange}>
 			{sortParams.map((p) => (
 				<option key={p.title} value={p.value}>
 					{p.title}

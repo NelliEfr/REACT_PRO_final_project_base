@@ -4,7 +4,6 @@ export const objectHasProperty = <P extends PropertyKey>(
 ): obj is object & Record<P, unknown> => {
 	return typeof obj === 'object' && !!obj && Object.hasOwn(obj, prop);
 };
-
 export const mockFetch = <V>(values: V, ms: number) => {
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {

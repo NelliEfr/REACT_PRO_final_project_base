@@ -1,21 +1,20 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
+import { memo, useCallback } from 'react';
+import TrashIcon from '../../../../../shared/assets/icons/trash.svg?react';
 import { Link } from 'react-router-dom';
 import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
 import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
-
+import { CartCounterFeature } from '../../../../../features/CartControls/ui/CartCounterFeature';
 type CartItemProps = {
 	product: CartProduct;
 };
-export const CartItem = ({ product }: CartItemProps) => {
+const CartItemComponent = ({ product }: CartItemProps) => {
 	const dispatch = useDispatch();
 	const { id, name, images, price, discount } = product;
-
-	const handleDelete = () => {
+	const handleDelete = useCallback(() => {
 		dispatch(cartActions.deleteCartProduct(id));
-	};
+	}, [dispatch, id]);
 	return (
 		<div className={classNames(s['cart-item'])}>
 			<div className={classNames(s['cart-item__desc'])}>
@@ -24,7 +23,6 @@ export const CartItem = ({ product }: CartItemProps) => {
 					alt={name}
 					className={classNames(s['cart-item__image'])}
 				/>
-
 				<div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
 					<div style={{ display: 'flex', gap: '20px', flexGrow: 1 }}>
 						<Link
@@ -32,10 +30,8 @@ export const CartItem = ({ product }: CartItemProps) => {
 							to={`/products/${id}`}>
 							<h2>{name}</h2>
 						</Link>
-
 						<div style={{ display: 'flex', flexDirection: 'column' }}>
-							<CartCounter productId={id} />
-
+							<CartCounterFeature productId={id} />
 							<div className={classNames(s['cart-item__price'])}>
 								<div className={classNames(s['price-big'], s['price-wrap'])}>
 									<span
@@ -48,8 +44,11 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
-							<TrashIcon onClick={handleDelete} />
+						<button
+							type='button'
+							onClick={handleDelete}
+							className={classNames(s['cart-item__bnt-trash'])}>
+							<TrashIcon />
 						</button>
 					</div>
 				</div>
@@ -57,3 +56,5 @@ export const CartItem = ({ product }: CartItemProps) => {
 		</div>
 	);
 };
+export const CartItem = memo(CartItemComponent);
+CartItem.displayName = 'CartItem';

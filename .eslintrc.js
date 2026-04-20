@@ -10,6 +10,14 @@ module.exports = {
 			version: 'detect',
 		},
 	},
+	overrides: [
+		{
+			files: ['*.tsx', '*.ts'],
+			rules: {
+				'import/no-unresolved': ['error', { ignore: ['\\.svg\\?react$'] }],
+			},
+		},
+	],
 	extends: [
 		'plugin:@typescript-eslint/recommended',
 		'plugin:prettier/recommended',
@@ -26,6 +34,7 @@ module.exports = {
 		semi: [2, 'always'],
 		quotes: [2, 'single', { avoidEscape: true }],
 		'no-unused-vars': 'off',
+		'@typescript-eslint/no-explicit-any': 'off',
 		'@typescript-eslint/no-unused-vars': ['error'],
 		'@typescript-eslint/no-var-requires': 'off',
 		'react/prop-types': 'off',

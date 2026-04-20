@@ -1,20 +1,22 @@
-import { Alert, CircularProgress, Stack } from '@mui/material';
-import { useRef } from 'react';
-import { useLoadMore } from '../hooks/useLoadMore';
+import { RefObject } from 'react';
+import { Spinner } from '../../Spinner';
+import s from './LoadMore.module.css';
 
-export const LoadMore = () => {
-	const ref = useRef<HTMLDivElement>(null);
-	const { isEndOfList, isFetching } = useLoadMore({ ref });
+interface LoadMoreProps {
+	innerRef: RefObject<HTMLDivElement | null>;
+	isEndOfList: boolean;
+	isFetching: boolean;
+}
 
+export const LoadMore = ({
+	innerRef,
+	isEndOfList,
+	isFetching,
+}: LoadMoreProps) => {
 	return (
-		<Stack
-			ref={ref}
-			direction='row'
-			justifyContent='center'
-			alignItems='center'
-			sx={{ my: 5 }}>
-			{isFetching && <CircularProgress />}
-			{isEndOfList && <Alert severity='success'>End of list!</Alert>}
-		</Stack>
+		<div className={s['wrapper']} ref={innerRef}>
+			{isFetching && <Spinner />}
+			{isEndOfList && <p className={s['end']}>End of list!</p>}
+		</div>
 	);
 };

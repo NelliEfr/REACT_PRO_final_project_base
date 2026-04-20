@@ -1,24 +1,51 @@
+import { ChangeEvent, FormEvent, useCallback, useEffect, useRef } from 'react';
 import s from './Search.module.css';
-import { useProductsSearchForm } from '../hooks/usePostsSearchForm';
+export interface SearchProps {
+	searchValue: string;
+	setSearchValue: (value: string) => void;
+}
 
-export const Search = () => {
-	const { searchValue, setSearchValue } = useProductsSearchForm();
-
-	const handleClearSearchText = () => {
+export const Search = ({ searchValue, setSearchValue }: SearchProps) => {
+	const inputRef = useRef<HTMLInputElement>(null);
+	const latestSearchRef = useRef(searchValue);
+	useEffect(() => {
+		inputRef.current?.focus();
+	}, []);
+	const handleSearchChange = useCallback(
+		(event: ChangeEvent<HTMLInputElement>) => {
+			const nextValue = event.target.value;
+			if (latestSearchRef.current === nextValue) {
+				return;
+			}
+			latestSearchRef.current = nextValue;
+			setSearchValue(nextValue);
+		},
+		[setSearchValue]
+	);
+	const handleClearSearchText = useCallback(() => {
+		latestSearchRef.current = '';
 		setSearchValue('');
+		inputRef.current?.focus();
+	}, [setSearchValue]);
+	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
 	};
-
 	return (
-		<form className={s['search']}>
+		<form className={s['search']} onSubmit={handleSubmit}>
 			<input
+				ref={inputRef}
 				type='text'
 				className={s['search__input']}
 				placeholder='Поиск'
 				value={searchValue}
-				onChange={(e) => setSearchValue(e.target.value)}
+				onChange={handleSearchChange}
 			/>
 			{searchValue.length > 0 && (
-				<button className={s['search__btn']} onClick={handleClearSearchText}>
+				<button
+					type='button'
+					className={s['search__btn']}
+					onClick={handleClearSearchText}
+					aria-label='Очистить поиск'>
 					<svg
 						width='24'
 						height='24'

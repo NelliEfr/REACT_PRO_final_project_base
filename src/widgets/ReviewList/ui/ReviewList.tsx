@@ -2,7 +2,6 @@ import classNames from 'classnames';
 import s from './ReviewList.module.css';
 import { Rating } from '../../../shared/ui/Rating';
 import { ReviewForm } from './ReviewForm/ReviewForm';
-
 type ReviewListProps = {
 	product: Product;
 };
@@ -21,9 +20,8 @@ export const ReviewList = ({ product }: ReviewListProps) => {
 					<p className={s['review__text']}>{review.text}</p>
 				</div>
 			))}
-
 			<h2>Отзыв о товаре {product.name}</h2>
-			<ReviewForm />
+			<ReviewForm productId={product.id} />
 		</div>
 	);
 };

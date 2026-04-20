@@ -1,17 +1,14 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { customBaseQuery } from './config';
 import { SignUpFormValues } from '../../../widgets/SignUpForm/utils/types';
-
 type SignUpResponse = {
 	user: Pick<User, 'id' | 'email'>;
 	accessToken: Token['accessToken'];
 };
-
 type SignInResponse = {
 	user: Pick<User, 'id' | 'email'>;
 	accessToken: Token['accessToken'];
 };
-
 export const authApi = createApi({
 	reducerPath: 'authApi',
 	baseQuery: customBaseQuery,
@@ -32,5 +29,4 @@ export const authApi = createApi({
 		}),
 	}),
 });
-
 export const { useSignInMutation, useSignUpMutation } = authApi;

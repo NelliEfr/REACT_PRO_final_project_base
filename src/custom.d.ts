@@ -6,6 +6,13 @@ declare module '*.svg' {
 	const src: string;
 	export default src;
 }
+declare module '*.svg?react' {
+	import * as React from 'react';
+	const ReactComponent: React.FunctionComponent<
+		React.SVGProps<SVGSVGElement> & { title?: string }
+	>;
+	export default ReactComponent;
+}
 declare module '*.png' {
 	const content: any;
 	export default content;
@@ -18,17 +25,14 @@ declare module '*.json' {
 	const content: any;
 	export default content;
 }
-
 declare module '*.module.css' {
 	const classes: { [key: string]: string };
 	export default classes;
 }
-
 declare module '*.module.scss' {
 	const classes: { [key: string]: string };
 	export default classes;
 }
-
 declare module '*.module.sass' {
 	const classes: { [key: string]: string };
 	export default classes;

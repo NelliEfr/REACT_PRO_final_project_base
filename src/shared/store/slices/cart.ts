@@ -1,13 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-
 interface CartState {
 	products: CartProduct[];
 }
-
 const createInitState = (): CartState => ({
 	products: [],
 });
-
 export const cartSlice = createSlice({
 	name: 'cart',
 	initialState: createInitState(),
@@ -32,6 +29,5 @@ export const cartSlice = createSlice({
 		getCartProducts: (state: CartState) => state.products,
 	},
 });
-
 export const cartActions = { ...cartSlice.actions };
 export const cartSelectors = cartSlice.selectors;

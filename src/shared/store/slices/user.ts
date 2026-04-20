@@ -1,15 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-
 interface UserState {
 	user: Partial<User> | null;
 	accessToken: string;
 }
-
 const createInitState = (): UserState => ({
 	user: null,
 	accessToken: '',
 });
-
 export const userSlice = createSlice({
 	name: 'user',
 	initialState: createInitState(),
@@ -29,6 +26,5 @@ export const userSlice = createSlice({
 		getAccessToken: (state: Token) => state.accessToken,
 	},
 });
-
 export const userActions = { ...userSlice.actions };
 export const userSelectors = userSlice.selectors;

@@ -2,16 +2,15 @@ import './styles/normalize.css';
 import './styles/styles.css';
 import { Outlet } from 'react-router-dom';
 import { Header } from '../widgets/Header';
-import { Sort } from '../shared/ui/Sort';
+import { SortFeature } from '../features/SortControls/ui/SortFeature';
 import { Footer } from '../widgets/Footer';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
 export const App = () => {
 	return (
 		<>
 			<Header />
-			<Sort />
+			<SortFeature />
 			<Outlet />
 			<ToastContainer
 				position='top-right'

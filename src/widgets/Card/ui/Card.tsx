@@ -1,22 +1,25 @@
+import { memo, useCallback } from 'react';
 import classNames from 'classnames';
 import s from './Card.module.css';
 import { Price } from './Price/ui/Price';
 import { Link } from 'react-router-dom';
-import { LikeButton } from '../../LikeButton';
-import { useAppSelector } from '../../../store/utils';
-import { cartSelectors } from '../../../store/slices/cart';
-import { useAddToCart } from '../../../hooks/useAddToCart';
-import { CartCounter } from '../../CartCounter';
-
+import { ToggleLike } from '../../../features/ToggleLike/ui/ToggleLike';
+import { useAppSelector } from '../../../shared/store/utils';
+import { cartSelectors } from '../../../shared/store/slices/cart';
+import { useAddToCart } from '../../../shared/hooks/useAddToCart';
+import { CartCounterFeature } from '../../../features/CartControls/ui/CartCounterFeature';
 type CardProps = {
 	product: Product;
 };
-export const Card = ({ product }: CardProps) => {
+const CardComponent = ({ product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-	const isProductInCart = cartProducts.some((p) => p.id === id);
+	const isProductInCart = useAppSelector((state) =>
+		cartSelectors.getCartProducts(state).some((p) => p.id === id)
+	);
 	const { addProductToCart } = useAddToCart();
-
+	const handleAddToCart = useCallback(() => {
+		addProductToCart({ ...product, count: 1 });
+	}, [addProductToCart, product]);
 	return (
 		<article className={s['card']}>
 			<div
@@ -37,7 +40,7 @@ export const Card = ({ product }: CardProps) => {
 					s['card__sticky'],
 					s['card__sticky_type_top-right']
 				)}>
-				<LikeButton product={product} />
+				<ToggleLike product={product} />
 			</div>
 			<Link className={s['card__link']} to={`/products/${id}`}>
 				<img
@@ -52,10 +55,10 @@ export const Card = ({ product }: CardProps) => {
 				</div>
 			</Link>
 			{isProductInCart ? (
-				<CartCounter productId={id} />
+				<CartCounterFeature productId={id} />
 			) : (
 				<button
-					onClick={() => addProductToCart({ ...product, count: 1 })}
+					onClick={handleAddToCart}
 					disabled={isProductInCart}
 					className={classNames(
 						s['card__cart'],
@@ -68,3 +71,5 @@ export const Card = ({ product }: CardProps) => {
 		</article>
 	);
 };
+export const Card = memo(CardComponent);
+Card.displayName = 'Card';
