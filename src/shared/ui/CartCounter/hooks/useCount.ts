@@ -1,7 +1,7 @@
 import { ChangeEvent } from 'react';
-import { cartActions, cartSelectors } from '../../../store/slices/cart';
 import { useDispatch } from 'react-redux';
-import { useAppSelector } from '../../../store/utils';
+import { useAppSelector } from '@/app/store/utils';
+import { cartActions, cartSelectors } from '@/app/store/slices/cart';
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 99;
