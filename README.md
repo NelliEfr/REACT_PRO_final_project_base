@@ -12,90 +12,9 @@
 -  вынесены папки providers и store в App;
 
 #### Структура папок: 
-
-src/
-├── app/                            # Ядро приложения
-│   ├── App.tsx                     # Корневой layout: Header + Sort + <Outlet/> + Footer
-│   ├── styles/                     # Глобальные стили (normalize, typography)
-│   ├── providers/
-│   │   └── router/                 # Конфигурация марштов (react-router-dom v6)
-│   └── store/
-│       ├── store.ts                # Конфигурация Redux store
-│       ├── slices/
-│       │   ├── user.ts             # Слайс пользователя (user, accessToken)
-│       │   ├── cart.ts             # Слайс корзины (products[])
-│       │   └── products.ts         # Слайс UI-состояния каталога (sort, page, searchText)
-│       ├── api/
-│       │   ├── authApi.ts          # RTK Query: регистрация/авторизация
-│       │   └── productsApi.ts      # RTK Query: товары, лайки
-│       ├── HOCs/
-│       │   ├── WithQuery.tsx       # HOC: спиннер загрузки + обработка ошибок
-│       │   └── WithProtection.tsx  # HOC: защита марштов (редирект на /signin)
-│       └── hooks/
-│           └── useProducts.ts      # Хук: фетчинг продуктов + фильтрация избранного
-│
-├── pages/                          # Страницы (обёртки над виджетами)
-│   ├── HomePage/                   # Главная — каталог товаров
-│   ├── ProductPage/                # Страница товара
-│   ├── FavoritesPage/              # Избранные товары
-│   ├── CartPage/                   # Корзина
-│   ├── ProfilePage/                # Профиль пользователя
-│   ├── SignInPage/                 # Вход
-│   ├── SignUpPage/                 # Регистрация
-│   └── NotFoundPage/               # 404
-│
-├── widgets/                        # Составные UI-блоки
-│   ├── Header/                     # Шапка: лого, поиск, иконки (избранное, корзина, профиль, выход)
-│   ├── Footer/                     # Подвал: контакты, соцсети, навигация
-│   ├── CardList/                   # Сетка карточек товаров с заголовком
-│   ├── Product/                    # Детальная страница товара ( fetch по ID из URL )
-│   ├── Cart/                       # Корзина: список + итоги
-│   ├── Profile/                    # Профиль: кнопка "назад" + форма
-│   ├── SignInForm/                 # Форма входа (MUI-обёртка)
-│   ├── SignUpForm/                 # Форма регистрации (MUI-обёртка)
-│   └── ReviewList/                 # Список отзывов + форма добавления отзыва
-│
-├── features/                       # Бизнес-логика / пользовательские действия
-│   ├── SignUp/                     # Регистрация: react-hook-form + yup + RTK Query
-│   ├── SignIn/                     # Авторизация: react-hook-form + yup + RTK Query
-│   ├── ProductDetail/              # Детали товара: цена, скидка, лайк, корзина, доставка
-│   ├── ProfileForm/                # Форма редактирования профиля
-│   ├── ReviewForm/                 # Форма отзыва (React 19 useActionState)
-│   ├── CartItem/                   # Элемент корзины (memo): изображение, название, счётчик, удаление
-│   ├── CartAmount/                 # Итоги корзины: сумма, скидка, кнопка "Оформить заказ" + модалка
-│   └── CartList/                   # Список CartItem-ов
-│
-├── shared/                         # Переиспользуемый код (не зависит от бизнес-логики)
-│   ├── api/
-│   │   └── ApiServise.ts           # Легаси API-класс (fetch, токен хардкод)
-│   ├── types/
-│   │   └── global.d.ts             # Глобальные TS-типы (Product, User, CartProduct, Sort...)
-│   ├── utils/
-│   │   ├── isLiked.ts              # Проверка: лайкнул ли пользователь товар
-│   │   └── getMessageFromError.ts  # Извлечение сообщения об ошибке
-│   ├── hooks/
-│   │   ├── usePagination.ts        # Пагинация: страницы, срез данных
-│   │   ├── useDebounce.ts          # Дебаунс значения
-│   │   └── useAddToCart.ts         # Добавление товара в корзину (dispatch)
-│   ├── assets/
-│   │   ├── icons/                  # SVG-иконки (star, like, trash, truck, quality, back)
-│   │   └── images/                 # SVG соцсетей (telegram, whatsapp, instagram...)
-│   └── ui/                         # Переиспользуемые UI-компоненты
-│       ├── Button/                 # Кнопка (primary/secondary, sizes)
-│       ├── Input/                  # Лейбл + инпут
-│       ├── Card/                   # Карточка товара в каталоге (memo)
-│       │   └── Price/              # Блок цены со скидкой
-│       ├── Rating/                 # Звёздный рейтинг (просмотр / редактирование)
-│       ├── Search/                 # Поиск с дебаунсом + синхронизацией с URL
-│       ├── Sort/                   # Выпадающий список сортировки
-│       ├── Spinner/                # CSS-анимация загрузки
-│       ├── LikeButton/             # Кнопка "лайк" (RTK Query мутация)
-│       ├── ButtonBack/             # Кнопка "назад" (navigate -1)
-│       ├── Logo/                   # Логотип-ссылка на главную
-│       ├── Modal/                  # Модалка через React Portal
-│       ├── LoadMore/               # Бесконечная прокрутка (IntersectionObserver)
-│       ├── CartCounter/            # Счётчик количества в корзине (из Redux)
-│       └── ProductCartCounter/     # Счётчик + "В корзину" (локальное состояние)
+![alt text](src/shared/assets/images/tree1.png)
+![alt text](src/shared/assets/images/tree2.png)
+![alt text](src/shared/assets/images/tree3.png)
 
 ### Задание 2
 #### Оптимизация рендеров
@@ -105,7 +24,7 @@ src/
 
 ### Задание 3
 #### React.Portal для модалок
--  в public\index.html добавлен <div id="modal-root"></div>;
+-  в public\index.html добавлен `<div id="modal-root"></div>`;
 -  в src\shared\ui\Modal реализован компонент модального окна;
 -  модальное окно работает через портал, реализовано для подтверждения заказа, при нажатии на кнопку "Оформить заказ" в CartAmount. 
 Окно закрывается через клик по иконке крестика, клику вне модалки и нажатием на ESC. при открытии устанавливаетя фокус на кнопку закрытия модалки, при закрытии - фокус устанавливается на элемент триггер. 
