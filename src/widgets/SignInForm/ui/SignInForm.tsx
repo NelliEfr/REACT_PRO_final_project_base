@@ -17,9 +17,9 @@ import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { SignInFormValues } from '../utils/types';
 import { signInFormSchema } from '../utils/validator';
-import { useSignInMutation } from '../../../shared/store/api/authApi';
-import { userActions } from '../../../shared/store/slices/user';
 import { getMessageFromError } from '../../../shared/utils';
+import { userActions } from 'entities/user';
+import { useSignInMutation } from 'entities/auth';
 
 export const SignInForm: FC = () => {
 	const dispatch = useDispatch();
@@ -38,8 +38,8 @@ export const SignInForm: FC = () => {
 		// с помощью generic подсказываем react-hook-form, какие поля содержит наша форма
 	} = useForm<SignInFormValues>({
 		defaultValues: {
-			email: '',
-			password: '',
+			email: 'admin@gmail.com',
+			password: 'administrator',
 		},
 		// react-hook-form умеет работать со многими библиотеками
 		// валидации, мы используем yup
@@ -115,6 +115,7 @@ export const SignInForm: FC = () => {
 								autoComplete='email'
 								error={!!errors.email?.message}
 								helperText={errors.email?.message}
+								defaultValue='admin@gmail.com'
 								{...field}
 							/>
 						)}

@@ -1,3 +1,5 @@
+
+
 module.exports = {
 	parser: '@typescript-eslint/parser',
 	parserOptions: {
@@ -10,6 +12,23 @@ module.exports = {
 			version: 'detect',
 		},
 	},
+	plugins: ['import'],
+	    settings: {
+      'import/resolver': {
+        typescript: {
+          alwaysTryTypes: true,
+        },
+      },
+
+      'boundaries/elements': [
+        { type: 'shared', pattern: 'shared/*' },
+        { type: 'entities', pattern: 'entities/*' },
+        { type: 'features', pattern: 'features/*' },
+        { type: 'widgets', pattern: 'widgets/*' },
+        { type: 'pages', pattern: 'pages/*' },
+        { type: 'app', pattern: 'app/*' },
+      ],
+    },
 	extends: [
 		'plugin:@typescript-eslint/recommended',
 		'plugin:prettier/recommended',
