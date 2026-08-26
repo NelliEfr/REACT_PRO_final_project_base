@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAppSelector } from '@/app/store/utils';
 import { cartActions, cartSelectors } from '@/app/store/slices/cart';
@@ -8,8 +8,11 @@ const MAX_COUNT = 99;
 
 export const useCount = (productId: string) => {
 	const dispatch = useDispatch();
-	const products = useAppSelector(cartSelectors.getCartProducts);
-	const product = products.find((p) => p.id === productId) as CartProduct;
+	const selectProduct = useMemo(
+		() => cartSelectors.getCartProductById(productId),
+		[productId]
+	);
+	const product = useAppSelector(selectProduct) as CartProduct;
 
 	const { id, count, stock } = product;
 	const handleIncrement = () => {
