@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import s from './ReviewList.module.css';
-import { Rating } from '../../../shared/ui/Rating';
-import { ReviewForm } from './ReviewForm/ReviewForm';
+import { Rating } from '@/shared/ui/Rating';
+import { ReviewForm } from '@/features/ReviewForm';
 
 type ReviewListProps = {
 	product: Product;

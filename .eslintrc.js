@@ -9,6 +9,11 @@ module.exports = {
 		react: {
 			version: 'detect',
 		},
+		'import/resolver': {
+			typescript: {
+				alwaysTryTypes: true,
+			},
+		},
 	},
 	extends: [
 		'plugin:@typescript-eslint/recommended',

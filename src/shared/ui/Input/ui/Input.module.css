@@ -1,0 +1,27 @@
+.input {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	margin: 8px 0px 8px 0px;
+}
+
+input:focus {
+	border-color: #ffe44d;
+	outline: none;
+}
+
+.input__input {
+	display: flex;
+	flex-direction: column;
+	height: 48px;
+	padding: 7px 16px;
+	background: #ffffff;
+	border: 1px solid #cfd8dc;
+	border-radius: 12px;
+}
+
+.input__label {
+	color: #7b8e98;
+	font-size: 14px;
+}

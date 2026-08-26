@@ -70,7 +70,10 @@ module.exports = {
 		],
 	},
 	resolve: {
-		extensions: ['.js', '.jsx', '.tsx', '.ts', '.json'], //указываем файлы с которыми будет работать webpack
+		extensions: ['.js', '.jsx', '.tsx', '.ts', '.json'],
+		alias: {
+			'@': path.resolve(__dirname, '..', 'src'),
+		},
 	},
 	plugins: [
 		new HTMLWebpackPlugins({

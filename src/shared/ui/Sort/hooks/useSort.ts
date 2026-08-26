@@ -1,8 +1,8 @@
-import { useAppDispatch, useAppSelector } from '../../../store/utils';
 import {
 	productsActions,
 	productsSelectors,
-} from '../../../store/slices/products';
+} from '@/app/store/slices/products';
+import { useAppDispatch, useAppSelector } from '@/app/store/utils';
 
 interface SortParams {
 	title: string;
