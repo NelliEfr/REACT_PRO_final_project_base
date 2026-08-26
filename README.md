@@ -54,3 +54,13 @@
 Реализация формы/оптимистичного UI:
 ![Реализация формы/оптимистичного UI1](src/shared/assets/images/feedback1.png)
 ![Реализация формы/оптимистичного UI2](src/shared/assets/images/feedback2.png)
+
+Оптимизация ререндеров главной страницы и страницы корзины:
+ 
+ДО оптимизации: 
+![Главная ДО](<src/shared/assets/images/Главная ДО.png>)
+![Корзина ДО](<src/shared/assets/images/корзина ДО.png>)
+
+ПОСЛЕ оптимизации: 
+![Главная ПОСЛН](<src/shared/assets/images/Главная ПОСЛЕ.png>)
+![Корзина ПОСЛЕ](<src/shared/assets/images/корзина ПОСЛЕ.png>)
