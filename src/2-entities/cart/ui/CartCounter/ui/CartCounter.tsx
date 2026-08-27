@@ -1,0 +1,34 @@
+import classNames from 'classnames';
+import s from './CartCounter.module.css';
+import { useCount } from 'entities/cart';
+type TCartCounter = {
+  productId: string;
+};
+export const CartCounter = ({ productId }: TCartCounter) => {
+  const { count, stock, handleSetCount, handleIncrement, handleDecrement } =
+    useCount(productId);
+
+  return (
+    <div className={classNames(s['button-count'])}>
+      <button
+        onClick={handleDecrement}
+        className={classNames(s['button-count__minus'])}
+      >
+        -
+      </button>
+      <input
+        onChange={handleSetCount}
+        type='number'
+        className={classNames(s['button-count__num'])}
+        value={count}
+      />
+      <button
+        onClick={handleIncrement}
+        className={classNames(s['button-count__plus'])}
+        disabled={count >= stock}
+      >
+        +
+      </button>
+    </div>
+  );
+};
